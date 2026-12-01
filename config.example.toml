@@ -1,0 +1,56 @@
+# EXAMPLE CONFIG FILE
+# Can be adjusted to the user's parameters
+
+[parameters]
+[parameters.save]
+write = false  # Allows saving output in a file [true]
+force_write = false  # Forces overwrite if output name exists [false]
+show_pbar = false  # Shows progress [true]
+debug = false  # For debugging [false]
+filename = ""  # Name of the output file ["output"] + .h5
+outdir = ""  # Path of the output directory ["../../data/"]
+
+[parameters.time]
+tf = 0.0  # (years) Simulation time [1e2]
+step_per_day = 0.0  # Nbr of timesteps per day [60]
+save_per = 0.0  # (*heliorb_per) Saving period [1.1]
+
+[parameters.orbit]
+diurn_per = 0.0  # (days)  Diurnal period [3.551181]
+heliorb_per = 0.0  # (years) Heliocentric orbital period [11.8618]
+distance = 0.0  # (m) Distance to the Sun /!\ redundant with coord  [780e9]
+bodyname = ""  # Not used anywhere, just for info ["Europa"]
+
+[parameters.equilibrium]
+skip_eq = false  # Skip equilibrium temp search [false]
+temp_eq_skip = 0.0  # (K) Eq. temp if {skipeq} is true [100]
+orbit2eq = 0.0  # (*heliorb_per) Min nbr of orbits to reach eq [20]
+
+[parameters.eclipse]
+eclipse_on = false  # Turn on eclipse simulation [false]
+ecli_span = 0.0  # (s) Europa Eclipse duration Ashkenazy2019 [10125.1]
+ecli_center = 0.0  # (degrees) TOD of center eclipse for long 0 [180]
+
+[parameters.explorable]
+alb = 0.0  # Bond albedo [0.6]
+lat = 0  # Latitude [0]
+long = 0.0  # Longitude [180]
+phi0 = 0.0  # Porosity [0.5]
+rg = 0.0  # Grain Radius (m) [1e-2]
+
+### INITIAL PROFILE
+
+[parameters.init_space]
+nx = 0  # Nbr of points on the spatial grid [50]
+xmin = 0.0  # (m) Top surface [0]
+xmax = 0.0  # (m) Max depth [50]
+xpower = 0  # Power for uneven spacing of the grid [5]
+
+[parameters.init_heat]
+eps = 0.0  # Emissivity [0.9] -> typical icy moons
+cp = 0.0  # (SI) Heat Capacity [839] -> water ice
+cond = 0.0  # (SI) Heat conductivity. IGNORED if meta ON. Else [0.0234] -> inertia 95 SI.
+# Density
+rho_bulk = 0.0  # (kg.m-3) Density of the bulk material [917] -> water ice
+# Compaction by gravity
+gravity = 0.0  # (m.s-2) Surface gravity (0 = no compaction) [0]

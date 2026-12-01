@@ -5,9 +5,12 @@ Implicit solver of the heat equation.
 # IMPORTS
 import numpy as np
 import scipy
+from tqdm import tqdm
 
 import multiheats.constants as cst
-from multiheats.create_profiles import Profile
+from multiheats.create_fluxs import fake_slr_flux
+from multiheats.inputs import TempEvolParams
+from multiheats.profiles import Profile
 
 # CLASS
 
@@ -156,3 +159,35 @@ class ImplicitSolver:
             -rcoef[1:-1] / dx[1:] * (dkn / 2 + 2 * cond[1:-1] / (dx[1:] + dx[:-1]))
         )
         return matrix
+
+    def temp_evolution(
+        self, init_profile: Profile, params: TempEvolParams
+    ) -> np.ndarray[tuple[int, int], np.dtype[np.float64]]:
+        """Dresses a 2D matrix of the temperature's vertical profile (columns) over time (lines).
+
+        Args:
+            init_profile (Profile): The starting vertical, parametrized profile. Gets updated over time.
+            params (TempEvolParams): Parameters from the configuration, necessary for temperature computation.
+
+        Returns:
+            np.ndarray[tuple[int, int], np.dtype[np.float64]]: The (it, nx)-sized matrix representing the evolution of vertical temperatures over time (in K).
+        """
+        temps: np.ndarray[tuple[int, int], np.dtype[np.float64]] = np.zeros(
+            (params.nt, init_profile.nx)
+        )
+        times = np.linspace(0, params.tf, params.nt)
+
+        print("Computing temperature evolution...")
+        for it in tqdm(range(times.size)):
+            temps[it] = init_profile.temp
+            slr_flux = fake_slr_flux(
+                params.alb,
+                times[it],
+                params.distance,
+                params.diurn_per,
+            )
+            self.temp = self.implicit_scheme(params.dt, slr_flux)
+            init_profile.temp = self.temp
+            self.need_update = False
+
+        return temps

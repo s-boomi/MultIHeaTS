@@ -30,7 +30,12 @@ def guess_ini_temp(
     return temp_eq
 
 
-def fake_slr_flux(alb, times, distance, diurn_per):
+def fake_slr_flux(
+    alb: float,
+    times: np.ndarray[tuple[int], np.dtype[np.float64]],
+    distance: float,
+    diurn_per: float,
+) -> float:
     """
     Use a truncated cosinus function to modelise the solar flux.
     alb - albedo
@@ -39,11 +44,11 @@ def fake_slr_flux(alb, times, distance, diurn_per):
     diurn_per - diurnal period (s)
     Note: flux is negative because counted from the surface to the exterior.
     """
-    solar_flux = (
+    solar_flux: np.ndarray[tuple[int], np.dtype[np.float64]] = (
         (1 - alb)
         * cst.SOLAR_CST
         / (distance / cst.UA) ** 2
-        * np.cos(2 * np.pi * times / diurn_per + np.pi)
+        * np.cos(2 * np.pi * times / diurn_per + np.pi, dtype=np.float64)
     )
-    solar_flux = min(solar_flux, 0)
+    solar_flux = np.min(np.minimum(solar_flux, 0))
     return -solar_flux  # negative sign

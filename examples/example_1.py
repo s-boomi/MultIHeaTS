@@ -32,7 +32,7 @@ cp_bot = cp_top / 2
 ### MAIN
 
 if __name__ == "__main__":
-    prof = mheats.create_profiles.Profile(nx, eps, xmin, xmax, power=3)
+    prof = mheats.profiles.Profile(nx, eps, xmin, xmax, power=3)
     # Ini with cond_top just to get interf
     prof.cond = cond_top
     prof.rho = rho_top

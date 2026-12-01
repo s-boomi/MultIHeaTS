@@ -38,7 +38,9 @@ def thermal_skin(cond: float, rho: float, cp: float, period: float) -> float:
     return np.sqrt(2 * alpha / omega)
 
 
-def ice_density_depth(x, phi0, gravity):
+def ice_density_depth(
+    x: np.ndarray[tuple[int], np.dtype[np.float64]], phi0: float, gravity: float
+) -> np.ndarray[tuple[int], np.dtype[np.float64]]:
     """
     Compute the density profile as a function of depth (Mergny et al. 2024)
     lambda (lbd) parameter obtain through fit of function (Wilson 1994, eq4)

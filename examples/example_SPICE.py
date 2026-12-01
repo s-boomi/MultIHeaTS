@@ -49,7 +49,7 @@ def find_idx_period(times_utc, heliorb_per):
 
 if __name__ == "__main__":
     # Create Monolayer Material
-    prof = mheats.create_profiles.Profile(nx, eps, xmin, xmax, power=xpower)
+    prof = mheats.profiles.Profile(nx, eps, xmin, xmax, power=xpower)
     prof.cond = cond
     prof.rho = rho
     prof.cp = cp
